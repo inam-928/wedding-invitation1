@@ -118,8 +118,8 @@ p{margin:0}
 .hin{display:flex;flex-direction:column;align-items:center;gap:.8svh}
 .ln{opacity:0;filter:blur(6px);transform:translateY(10px)}
 .go .ln{animation:bi 1s ease forwards}
-.bsm{font:700 clamp(24px,min(7.4vw,4.2svh),42px)/1.4 'Aref Ruqaa',Amiri,serif;padding:0 .15em;white-space:nowrap}
-.slw{font:400 clamp(15px,min(4.2vw,2.15svh),20px)/1.6 Amiri,serif;color:var(--wine);max-width:30ch}
+.bsmi{display:block;width:min(84vw,36svh,460px);height:auto}
+.slw{font:400 clamp(15px,min(4.2vw,2.15svh),20px)/1.6 Amiri,serif;color:var(--wine);text-wrap:balance}
 .tr{font:italic 400 clamp(13px,min(3.4vw,1.7svh),15px)/1.45 var(--serif);color:var(--muted);max-width:42ch;margin-bottom:.4svh}
 .nm{font:600 clamp(24px,min(9.4vw,4.6svh),50px)/1.04 var(--serif);color:var(--wine);margin:0;text-wrap:balance}
 .nm .w{display:inline-block;white-space:nowrap}
@@ -134,7 +134,7 @@ p{margin:0}
 </style>
 <section class="sec hero" id="hero">
   <div class="hin">
-    <p class="ln bsm gold" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <img class="ln bsmi" src="bismillah.png" alt="بسم الله الرحمن الرحيم" lang="ar">
     <p class="ln slw" lang="ar" dir="rtl">وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</p>
     <p class="ln tr">“In the name of Allah, the Most Gracious, the Most Merciful. Peace and blessings be upon our Prophet Muhammad, and upon all his family and companions.”</p>
     <p class="ln inv">Together with family &amp; friends, we cordially invite you to our eldest son’s wedding celebration</p>
@@ -268,7 +268,7 @@ scrollTo(0,0);
 
 const EV=[
  {title:'The Nikah',day:'Thursday, 14 January 2027',time:'Nikah at 9:00 PM',venue:'Mahboob Function Hall',
-  addr:'Golconda Rd, Kumar Basti, Kanaka Durga Colony, Gudimalkapur, Hyderabad, Telangana 500264',
+  addr:'Kanaka Durga Colony Rd, Moghal Nagar, Karwan, Hyderabad 500006',
   map:'https://www.google.com/maps/place/Mahboob+Function+Hall/@17.3761387,78.4349085,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb97aa2f1a9b67:0xadcb9fa41787ab1c!8m2!3d17.3761387!4d78.4349085!16s%2Fg%2F11fz9x0ljc?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D'},
  {title:'Reception',day:'Saturday, 16 January 2027',time:'Dinner at 9:00 PM',venue:'H.F. Convention',
   addr:'6-10-127/A/1, Pillar No. 247–248, Near Fish Building, Rajendranagar, Hyderabad, Telangana 500048',
@@ -421,7 +421,7 @@ function burst(cx,cy){const C=['#c9a45c','#e8cf98','#6e1f2f','#f2b8c0','#fff4dc'
 /* ---------- build every image behind the loader ---------- */
 const intro=$('#intro'),pct=$('#pct');let pc=0,ready=false,opened=false;
 const prog=n=>{pc=Math.min(100,pc+n);pct.textContent=`Preparing your invitation · ${Math.round(pc)}%`};
-const imgs=[];const setImg=(img,u)=>{img.src=u;imgs.push(img)};
+const imgs=[...document.querySelectorAll('.bsmi,.bi')];const setImg=(img,u)=>{img.src=u;imgs.push(img)};
 const mkImg=(parent,u,css)=>{const i=new Image();i.alt='';i.style.cssText=css;parent.appendChild(i);setImg(i,u);return i};
 const ORN='<svg viewBox="0 0 40 40"><path d="M3 37V15C3 8 8 3 15 3h22" fill="none" stroke="#d9b870" stroke-width="1.6"/><path d="M9 31V18c0-5 4-9 9-9h13" fill="none" stroke="#d9b870" stroke-width="1"/><circle cx="9" cy="9" r="2.6" fill="#ecd08c"/><path d="M15 15c4 0 6 2 6 6" fill="none" stroke="#d9b870" stroke-width="1"/></svg>';
 [['5%','5%',0],['5%',null,90],[null,null,180],[null,'5%',270]].forEach(([t,l,r],i)=>{const o=document.createElement('span');o.className='orn';o.innerHTML=ORN;
